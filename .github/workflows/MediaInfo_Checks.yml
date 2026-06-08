@@ -25,6 +25,9 @@ jobs:
             Format_Profile: Shared object / ARM64
             unicode: 'yes'
             gui: true
+          - os: ubuntu-24.04-riscv
+            Format_Profile: Shared object / RISC-V 64-bit
+            unicode: 'yes'
           - os: macos-26
             Format_Profile: Demand paged executable / ARM64
             unicode: 'yes'
@@ -116,6 +119,11 @@ jobs:
         run: |
           cd MediaInfo/Project/GNU/CLI
           make check
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: mediainfo-cli-${{ matrix.os }}
+          path: Project/GNU/CLI/.libs/mediainfo
       - name: Configure GUI
         if: matrix.gui
         run: |
